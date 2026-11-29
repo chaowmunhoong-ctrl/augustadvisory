@@ -72,6 +72,20 @@ export default async function BlogPost({ params }: { params: Promise<{ id: strin
   const paragraphs = bodyLines.join('\n\n').split(/\n\n+/).filter(Boolean);
   const postDescription = paragraphs.join(' ').slice(0, 160);
 
+  // Headings (Jeffrey, 2026-11-29): a line standing on its own (blank line before and after) that reads like a heading
+  // is shown bold, same rule as the Facebook posts. "Lesson 1: ..." style headings are bold at any length.
+  const raw = post.caption.split('\n').map(l => l.trim());
+  const standalone: boolean[] = [];
+  raw.forEach((l, i) => { if (l) standalone.push((i === 0 || !raw[i - 1]) && (i === raw.length - 1 || !raw[i + 1])); });
+  const bodyStandalone = hasTitle ? standalone.slice(1) : standalone;
+  function isHeading(p: string, i: number) {
+    if (!isNewFormat || i === 0 || !bodyStandalone[i]) return false;
+    const numbered = /^(lesson|step|tip|point|reason|sign|mistake|change|blind spot)\s*\d+\s*[:.]/i.test(p);
+    if (/^(case reference|source|sources|reference)\b/i.test(p) || /whatsapp|augustadvisory|https?:\/\//i.test(p)) return false;
+    if (/[.!,;:]$/.test(p)) return false;
+    return numbered || p.length <= 70;
+  }
+
   function postSnippet(p: Post) {
     const l = p.caption.split('\n').map(s => s.trim()).filter(Boolean);
     const t = l[0] || '';
@@ -132,7 +146,11 @@ export default async function BlogPost({ params }: { params: Promise<{ id: strin
           )}
 
           <div className="space-y-5">
-            {paragraphs.map((para, i) => (
+            {paragraphs.map((para, i) => isHeading(para, i) ? (
+              <h2 key={i} className="text-lg sm:text-xl font-bold leading-snug pt-3" style={{ color: '#2C3E50' }}>
+                {para}
+              </h2>
+            ) : (
               <p key={i} className="text-base leading-relaxed" style={{ color: '#2C3E50', whiteSpace: 'pre-wrap' }}>
                 {para}
               </p>
