@@ -7,7 +7,7 @@ import { NextResponse, after } from 'next/server';
 // Only our own pages, our social pages and official government sites are allowed, so this
 // cannot be used to send people to other sites.
 const TRACKER = 'https://script.google.com/macros/s/AKfycbx2fHcqnhnc_brjPLHJ0V4KVwslST_EHwdJtBuPChRg2g8FAoVc3Sku7ArGWkV_0nEy/exec';
-const SAFE = /^https:\/\/([a-z0-9-]+\.)*(augustadvisory\.com\.my|wa\.me|facebook\.com|linkedin\.com|instagram\.com|gov\.my|ssm\.com\.my)(\/|$)/i;
+const SAFE = /^https:\/\/([a-z0-9-]+\.)*(augustadvisory\.com\.my|wa\.me|facebook\.com|linkedin\.com|instagram\.com|youtube\.com|gov\.my|ssm\.com\.my)(\/|$)/i;
 
 export const runtime = 'nodejs';
 
