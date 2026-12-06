@@ -11,10 +11,6 @@ import Parallax from './components/Parallax';
 // Home page (job #103, round 2, Jeffrey 6 Dec 2026): the live design kept, with a new hero photo,
 // a photo on each service tile and one short "95 deadlines" band. Photos: public/images/photos/,
 // made with the August OpenAI key by claude-workspace/marketing/august-website-photos/make-photos.js.
-const servicePhoto: Record<string, string> = {
-  'CFO Advisory': 'svc-cfo', 'Financial Operations': 'svc-financial', 'Taxation': 'svc-taxation', 'Payroll & Compliance': 'svc-payroll',
-  'Corporate Secretarial': 'svc-secretarial', 'Stamp Duty & e-Stamping': 'svc-estamp', 'Training & Advisory Workshops': 'svc-training',
-};
 
 const serviceIcon: Record<string, string> = {
   'CFO Advisory': 'cfo', 'Financial Operations': 'financial', 'Taxation': 'taxation', 'Payroll & Compliance': 'payroll',
@@ -142,31 +138,22 @@ export default function Home() {
             </p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {services.map((service, i) => (
-              <Reveal key={service.title} from="up" delay={(i % 4) * 110} className="h-full">
-                <Link href={`/services#${serviceLink[service.title]}`}
-                  className="group h-full flex flex-col rounded-2xl border bg-white overflow-hidden transition-colors duration-200 hover:border-[#348981] hover:shadow-md"
-                  style={{ borderColor: '#E3EAED' }}>
-                  <div className="overflow-hidden">
-                    <PhotoSlot slot={servicePhoto[service.title]} alt="" position="center 30%" className="w-full h-40 transition-transform duration-500 group-hover:scale-105" />
-                  </div>
-                  <div className="flex flex-col flex-1 p-6 pt-0">
-                    <div className="-mt-6 relative w-fit rounded-xl ring-4 ring-white"><IconBadge name={serviceIcon[service.title]} /></div>
-                    <h3 className="text-lg font-semibold mt-4 mb-2" style={{ color: '#2C3E50' }}>{service.title}</h3>
-                    <p className="text-sm leading-relaxed mb-5" style={{ color: '#5A6C7D' }}>{service.description}</p>
-                    <span className="mt-auto inline-flex items-center gap-1 text-sm font-semibold" style={{ color: '#348981' }}>Learn more <LineIcon name="arrow" size={16} /></span>
-                  </div>
-                </Link>
-              </Reveal>
+            {services.map(service => (
+              <Link key={service.title} href={`/services#${serviceLink[service.title]}`}
+                className="group flex flex-col p-6 rounded-2xl border bg-white transition-colors duration-200 hover:border-[#348981] hover:shadow-md"
+                style={{ borderColor: '#E3EAED' }}>
+                <IconBadge name={serviceIcon[service.title]} />
+                <h3 className="text-lg font-semibold mt-5 mb-2" style={{ color: '#2C3E50' }}>{service.title}</h3>
+                <p className="text-sm leading-relaxed mb-5" style={{ color: '#5A6C7D' }}>{service.description}</p>
+                <span className="mt-auto inline-flex items-center gap-1 text-sm font-semibold" style={{ color: '#348981' }}>Learn more <LineIcon name="arrow" size={16} /></span>
+              </Link>
             ))}
             {/* 8th tile fills the grid: help choosing */}
-            <Reveal from="up" delay={330} className="h-full">
-              <div className="h-full flex flex-col p-6 rounded-2xl" style={{ backgroundColor: '#2C3E50' }}>
-                <h3 className="text-lg font-semibold mb-2 text-white">Not sure where to start?</h3>
-                <p className="text-sm leading-relaxed mb-5" style={{ color: '#C9D6DF' }}>Every business is different. Reach out and we&apos;ll recommend the right combination of services for your stage, industry and goals.</p>
-                <Link href="/contact" className="mt-auto inline-flex items-center justify-center px-5 py-2.5 rounded-full font-semibold text-sm text-white hover:opacity-90 transition" style={{ backgroundColor: '#348981' }}>Book a Consultation</Link>
-              </div>
-            </Reveal>
+            <div className="flex flex-col p-6 rounded-2xl" style={{ backgroundColor: '#2C3E50' }}>
+              <h3 className="text-lg font-semibold mb-2 text-white">Not sure where to start?</h3>
+              <p className="text-sm leading-relaxed mb-5" style={{ color: '#C9D6DF' }}>Every business is different. Reach out and we&apos;ll recommend the right combination of services for your stage, industry and goals.</p>
+              <Link href="/contact" className="mt-auto inline-flex items-center justify-center px-5 py-2.5 rounded-full font-semibold text-sm text-white hover:opacity-90 transition" style={{ backgroundColor: '#348981' }}>Book a Consultation</Link>
+            </div>
           </div>
         </div>
       </section>
@@ -205,32 +192,25 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Why Choose Us: white, photo slides in from the left */}
-      <section className="py-16 sm:py-20 md:py-24 px-4 sm:px-6 bg-white">
-        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-          <Reveal from="wipe" className="lg:col-span-5">
-            <Parallax className="rounded-3xl h-[320px] sm:h-[420px] lg:h-[520px]">
-              <PhotoSlot slot="why" alt="An adviser going through the accounts with a business owner in her office" className="w-full h-full" />
-            </Parallax>
-          </Reveal>
-          <Reveal from="right" className="lg:col-span-7">
+      {/* Why Choose Us */}
+      <section className="py-16 sm:py-20 md:py-24 px-4 sm:px-6" style={{ backgroundColor: '#F4F8F8' }}>
+        <div className="max-w-6xl mx-auto">
+          <div className="max-w-2xl mb-10 sm:mb-14">
             <p className="text-sm font-bold tracking-[0.18em] uppercase mb-3" style={{ color: '#348981' }}>Why choose us</p>
             <h2 className="text-3xl sm:text-4xl font-bold mb-4 leading-tight" style={{ color: '#2C3E50' }}>Why August Advisory?</h2>
-            <p className="text-base sm:text-lg leading-relaxed mb-8" style={{ color: '#5A6C7D' }}>
+            <p className="text-base sm:text-lg leading-relaxed" style={{ color: '#5A6C7D' }}>
               We don&apos;t just crunch numbers. We help you make better decisions, stay compliant, and build a stronger business.
             </p>
-            <div className="space-y-4">
-              {features.map(feature => (
-                <div key={feature.title} className="flex gap-5 p-5 rounded-2xl border" style={{ borderColor: '#E3EAED' }}>
-                  <IconBadge name={featureIcon[feature.title]} />
-                  <span>
-                    <span className="block text-lg font-semibold mb-1" style={{ color: '#2C3E50' }}>{feature.title}</span>
-                    <span className="block text-base leading-relaxed" style={{ color: '#5A6C7D' }}>{feature.description}</span>
-                  </span>
-                </div>
-              ))}
-            </div>
-          </Reveal>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {features.map(feature => (
+              <div key={feature.title} className="h-full p-7 rounded-2xl bg-white border" style={{ borderColor: '#E3EAED' }}>
+                <IconBadge name={featureIcon[feature.title]} />
+                <h3 className="text-lg font-semibold mt-5 mb-2" style={{ color: '#2C3E50' }}>{feature.title}</h3>
+                <p className="text-base leading-relaxed" style={{ color: '#5A6C7D' }}>{feature.description}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
