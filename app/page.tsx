@@ -1,12 +1,11 @@
 import React from 'react';
 import Link from 'next/link';
-import FadeIn from './components/FadeIn';
-import TealLine from './components/TealLine';
-import TrackedLink from './components/TrackedLink';
 import NewsletterSection from './components/NewsletterSection';
 import LineIcon, { IconBadge } from './components/LineIcon';
 import PhotoSlot, { photoFor } from './components/PhotoSlot';
 import { totals } from './lib/deadlines';
+import Reveal from './components/Reveal';
+import CountUp from './components/CountUp';
 
 // Home page (job #103, round 2, Jeffrey 6 Dec 2026): the live design kept, with a new hero photo,
 // a photo on each service tile and one short "95 deadlines" band. Photos: public/images/photos/,
@@ -142,98 +141,114 @@ export default function Home() {
             </p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {services.map(service => (
-              <Link key={service.title} href={`/services#${serviceLink[service.title]}`}
-                className="group flex flex-col rounded-2xl border bg-white overflow-hidden transition-colors duration-200 hover:border-[#348981] hover:shadow-md"
-                style={{ borderColor: '#E3EAED' }}>
-                <PhotoSlot slot={servicePhoto[service.title]} alt="" className="w-full h-40" />
-                <div className="flex flex-col flex-1 p-6 pt-0">
-                  <div className="-mt-6 relative w-fit rounded-xl ring-4 ring-white"><IconBadge name={serviceIcon[service.title]} /></div>
-                  <h3 className="text-lg font-semibold mt-4 mb-2" style={{ color: '#2C3E50' }}>{service.title}</h3>
-                  <p className="text-sm leading-relaxed mb-5" style={{ color: '#5A6C7D' }}>{service.description}</p>
-                  <span className="mt-auto inline-flex items-center gap-1 text-sm font-semibold" style={{ color: '#348981' }}>Learn more <LineIcon name="arrow" size={16} /></span>
-                </div>
-              </Link>
+            {services.map((service, i) => (
+              <Reveal key={service.title} from="up" delay={(i % 4) * 110} className="h-full">
+                <Link href={`/services#${serviceLink[service.title]}`}
+                  className="group h-full flex flex-col rounded-2xl border bg-white overflow-hidden transition-colors duration-200 hover:border-[#348981] hover:shadow-md"
+                  style={{ borderColor: '#E3EAED' }}>
+                  <div className="overflow-hidden">
+                    <PhotoSlot slot={servicePhoto[service.title]} alt="" className="w-full h-40 transition-transform duration-500 group-hover:scale-105" />
+                  </div>
+                  <div className="flex flex-col flex-1 p-6 pt-0">
+                    <div className="-mt-6 relative w-fit rounded-xl ring-4 ring-white"><IconBadge name={serviceIcon[service.title]} /></div>
+                    <h3 className="text-lg font-semibold mt-4 mb-2" style={{ color: '#2C3E50' }}>{service.title}</h3>
+                    <p className="text-sm leading-relaxed mb-5" style={{ color: '#5A6C7D' }}>{service.description}</p>
+                    <span className="mt-auto inline-flex items-center gap-1 text-sm font-semibold" style={{ color: '#348981' }}>Learn more <LineIcon name="arrow" size={16} /></span>
+                  </div>
+                </Link>
+              </Reveal>
             ))}
             {/* 8th tile fills the grid: help choosing */}
-            <div className="flex flex-col p-6 rounded-2xl" style={{ backgroundColor: '#2C3E50' }}>
-              <h3 className="text-lg font-semibold mb-2 text-white">Not sure where to start?</h3>
-              <p className="text-sm leading-relaxed mb-5" style={{ color: '#C9D6DF' }}>Every business is different. Reach out and we&apos;ll recommend the right combination of services for your stage, industry and goals.</p>
-              <Link href="/contact" className="mt-auto inline-flex items-center justify-center px-5 py-2.5 rounded-full font-semibold text-sm text-white hover:opacity-90 transition" style={{ backgroundColor: '#348981' }}>Book a Consultation</Link>
-            </div>
+            <Reveal from="up" delay={330} className="h-full">
+              <div className="h-full flex flex-col p-6 rounded-2xl" style={{ backgroundColor: '#2C3E50' }}>
+                <h3 className="text-lg font-semibold mb-2 text-white">Not sure where to start?</h3>
+                <p className="text-sm leading-relaxed mb-5" style={{ color: '#C9D6DF' }}>Every business is different. Reach out and we&apos;ll recommend the right combination of services for your stage, industry and goals.</p>
+                <Link href="/contact" className="mt-auto inline-flex items-center justify-center px-5 py-2.5 rounded-full font-semibold text-sm text-white hover:opacity-90 transition" style={{ backgroundColor: '#348981' }}>Book a Consultation</Link>
+              </div>
+            </Reveal>
           </div>
         </div>
       </section>
 
-      {/* 95 deadlines: one short band (Jeffrey 6 Dec: keep it short) */}
-      <section className="pb-16 sm:pb-20 md:pb-24 px-4 sm:px-6 bg-white">
-        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center rounded-3xl p-6 sm:p-8 lg:p-10" style={{ backgroundColor: '#F4F8F8' }}>
-          <div className="lg:col-span-5">
-            <PhotoSlot slot="deadlines" alt="A desk calendar with dates circled, a calculator and a coffee" className="w-full h-[240px] sm:h-[300px] rounded-2xl" />
-          </div>
-          <div className="lg:col-span-7">
+      {/* 95 deadlines: one short band in its own soft teal colour (Jeffrey 6 Dec: keep it short, numbers that run) */}
+      <section className="py-16 sm:py-20 md:py-24 px-4 sm:px-6" style={{ backgroundColor: '#E6F2F0' }}>
+        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <Reveal from="left" className="lg:col-span-5">
+            <PhotoSlot slot="deadlines" alt="A desk calendar with dates circled, a calculator and a coffee" className="w-full h-[240px] sm:h-[320px] rounded-2xl shadow-lg" />
+          </Reveal>
+          <Reveal from="right" className="lg:col-span-7">
             <p className="text-sm font-bold tracking-[0.18em] uppercase mb-3" style={{ color: '#348981' }}>Compliance calendar</p>
             <h2 className="text-3xl sm:text-4xl font-bold mb-4 leading-tight" style={{ color: '#2C3E50' }}>
-              {totals.all} submission deadlines a year
+              <span style={{ color: '#348981' }}><CountUp to={totals.all} /></span> submission deadlines a year
             </h2>
             <p className="text-base sm:text-lg leading-relaxed mb-6" style={{ color: '#5A6C7D' }}>
               A typical company with staff, SST and e-Invoicing has almost two deadlines every week: EPF, SOCSO, EIS, HRDF, PCB and CP204 on the 15th, e-Invoices on the 7th, plus SST and the yearly returns. We keep the calendar so you never miss one.
             </p>
-            <div className="flex flex-wrap gap-3 mb-6">
-              {[[`${totals.monthly}`, 'monthly'], [`${totals.sst}`, 'SST returns'], [`${totals.yearly}`, 'yearly']].map(([n, l]) => (
-                <span key={l} className="inline-flex items-baseline gap-2 px-4 py-2 rounded-full bg-white border" style={{ borderColor: '#E3EAED' }}>
-                  <span className="text-lg font-bold" style={{ color: '#348981' }}>{n}</span>
-                  <span className="text-sm" style={{ color: '#5A6C7D' }}>{l}</span>
-                </span>
+            <div className="grid grid-cols-3 gap-3 mb-6 max-w-md">
+              {([[totals.monthly, 'monthly'], [totals.sst, 'SST returns'], [totals.yearly, 'yearly']] as [number, string][]).map(([n, l]) => (
+                <div key={l} className="rounded-2xl bg-white px-4 py-3 text-center shadow-sm">
+                  <span className="block text-3xl font-bold" style={{ color: '#348981' }}><CountUp to={n} /></span>
+                  <span className="block text-xs sm:text-sm" style={{ color: '#5A6C7D' }}>{l}</span>
+                </div>
               ))}
             </div>
             <a href="https://wa.me/60102462151" className="inline-flex items-center gap-1 font-semibold" style={{ color: '#348981' }}>
               Hand us the calendar: WhatsApp 010-246 2151 <LineIcon name="arrow" size={16} />
             </a>
-            <p className="text-xs leading-relaxed mt-6" style={{ color: '#7A8B99' }}>
+            <p className="text-xs leading-relaxed mt-6" style={{ color: '#6F8290' }}>
               Counted for a company with employees, registered with HRD Corp and for SST, issuing consolidated e-Invoices, with a December year end. Due dates may move for weekends or public holidays. For illustration only.
             </p>
-          </div>
+          </Reveal>
         </div>
       </section>
 
-      {/* Why Choose Us */}
-      <section className="py-16 sm:py-20 md:py-24 px-4 sm:px-6" style={{ backgroundColor: '#F4F8F8' }}>
-        <div className="max-w-6xl mx-auto">
-          <div className="max-w-2xl mb-10 sm:mb-14">
+      {/* Why Choose Us: white, photo slides in from the left */}
+      <section className="py-16 sm:py-20 md:py-24 px-4 sm:px-6 bg-white">
+        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <Reveal from="left" className="lg:col-span-5">
+            <PhotoSlot slot="why" alt="An adviser going through the accounts with a business owner in his office" className="w-full h-[320px] sm:h-[420px] lg:h-[520px] rounded-3xl shadow-lg" />
+          </Reveal>
+          <Reveal from="right" className="lg:col-span-7">
             <p className="text-sm font-bold tracking-[0.18em] uppercase mb-3" style={{ color: '#348981' }}>Why choose us</p>
             <h2 className="text-3xl sm:text-4xl font-bold mb-4 leading-tight" style={{ color: '#2C3E50' }}>Why August Advisory?</h2>
-            <p className="text-base sm:text-lg leading-relaxed" style={{ color: '#5A6C7D' }}>
+            <p className="text-base sm:text-lg leading-relaxed mb-8" style={{ color: '#5A6C7D' }}>
               We don&apos;t just crunch numbers. We help you make better decisions, stay compliant, and build a stronger business.
             </p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            {features.map(feature => (
-              <div key={feature.title} className="h-full p-7 rounded-2xl bg-white border" style={{ borderColor: '#E3EAED' }}>
-                <IconBadge name={featureIcon[feature.title]} />
-                <h3 className="text-lg font-semibold mt-5 mb-2" style={{ color: '#2C3E50' }}>{feature.title}</h3>
-                <p className="text-base leading-relaxed" style={{ color: '#5A6C7D' }}>{feature.description}</p>
-              </div>
-            ))}
-          </div>
+            <div className="space-y-4">
+              {features.map(feature => (
+                <div key={feature.title} className="flex gap-5 p-5 rounded-2xl border" style={{ borderColor: '#E3EAED' }}>
+                  <IconBadge name={featureIcon[feature.title]} />
+                  <span>
+                    <span className="block text-lg font-semibold mb-1" style={{ color: '#2C3E50' }}>{feature.title}</span>
+                    <span className="block text-base leading-relaxed" style={{ color: '#5A6C7D' }}>{feature.description}</span>
+                  </span>
+                </div>
+              ))}
+            </div>
+          </Reveal>
         </div>
       </section>
 
-      <NewsletterSection />
+      <NewsletterSection photo />
 
-      {/* CTA Section */}
-      <section className="py-16 sm:py-20 px-4 sm:px-6 bg-white">
-        <div className="max-w-4xl mx-auto text-center">
-          <p className="text-sm font-bold tracking-[0.18em] uppercase mb-3" style={{ color: '#348981' }}>Get started</p>
-          <h2 className="text-3xl sm:text-4xl font-bold mb-4 leading-tight" style={{ color: '#2C3E50' }}>Ready to Get Started?</h2>
-          <p className="mb-8 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto" style={{ color: '#5A6C7D' }}>
-            Reach out today and let&apos;s have a conversation about your business goals. We&apos;ll recommend the right approach based on where you are and where you want to go.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <Link href="/contact" className="px-8 py-3 rounded-full font-semibold text-white hover:opacity-90 transition" style={{ backgroundColor: '#348981' }}>Book a Consultation</Link>
-            <a href="https://wa.me/60102462151" className="px-8 py-3 rounded-full font-semibold border transition hover:bg-[#E8F5F3]" style={{ borderColor: '#348981', color: '#348981' }}>WhatsApp 010-246 2151</a>
+      {/* CTA: team photo, white fade on the left for the words (like the hero) */}
+      <section className="relative py-20 sm:py-28 px-4 sm:px-6 overflow-hidden">
+        <PhotoSlot slot="closing" alt="" className="absolute inset-0 w-full h-full" position="right center" />
+        <div className="absolute inset-0" style={{ background: 'linear-gradient(to right, rgba(255,255,255,0.97) 35%, rgba(255,255,255,0.75) 55%, rgba(255,255,255,0) 75%)' }} />
+        <div className="absolute inset-0 sm:hidden" style={{ background: 'rgba(255,255,255,0.85)' }} />
+        <Reveal from="left" className="relative max-w-6xl mx-auto">
+          <div className="max-w-xl">
+            <p className="text-sm font-bold tracking-[0.18em] uppercase mb-3" style={{ color: '#348981' }}>Get started</p>
+            <h2 className="text-3xl sm:text-4xl font-bold mb-4 leading-tight" style={{ color: '#2C3E50' }}>Ready to Get Started?</h2>
+            <p className="mb-8 text-base sm:text-lg leading-relaxed" style={{ color: '#5A6C7D' }}>
+              Reach out today and let&apos;s have a conversation about your business goals. We&apos;ll recommend the right approach based on where you are and where you want to go.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-3">
+              <Link href="/contact" className="px-8 py-3 rounded-full font-semibold text-white text-center hover:opacity-90 transition" style={{ backgroundColor: '#348981' }}>Book a Consultation</Link>
+              <a href="https://wa.me/60102462151" className="px-8 py-3 rounded-full font-semibold border text-center bg-white transition hover:bg-[#E8F5F3]" style={{ borderColor: '#348981', color: '#348981' }}>WhatsApp 010-246 2151</a>
+            </div>
           </div>
-        </div>
+        </Reveal>
       </section>
     </div>
   );

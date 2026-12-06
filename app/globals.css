@@ -148,3 +148,14 @@ body {
 .phone-ring, .float-phone, .glow-pulse, .slide-in-right, .hero-bg, .hero-text-1, .hero-text-2, .hero-text-3, .hero-text-4 { animation: none !important; opacity: 1 !important; transform: none !important; }
 .teal-line { width: 2.5rem !important; transition: none !important; }
 
+
+/* Home page slide-ins (Jeffrey, 6 Dec 2026: pictures appear from the side; app/components/Reveal.tsx).
+   Hidden only after the script has run (rv-ready), so nothing is lost without JavaScript. */
+.rv.rv-ready { opacity: 0; transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+.rv.rv-ready.rv-left { transform: translateX(-56px); }
+.rv.rv-ready.rv-right { transform: translateX(56px); }
+.rv.rv-ready.rv-up { transform: translateY(36px); }
+.rv.rv-ready.rv-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .rv.rv-ready, .rv.rv-ready.rv-in { opacity: 1; transform: none; transition: none; }
+}
