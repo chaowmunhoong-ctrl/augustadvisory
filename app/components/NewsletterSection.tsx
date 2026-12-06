@@ -5,7 +5,7 @@ import Reveal from './Reveal';
 
 // Weekly tax & business update sign-up (replaces the WhatsApp Channel banner, Jeffrey 2026-11-22).
 // Deep navy band so it stands apart from the light sections around it; compact form card on the right.
-// photo: home page only (Jeffrey, 6 Dec 2026): a photo on the right with the form card over it, sliding in.
+// photo: home page only (Jeffrey, 6 Dec 2026): the form card gets a photo on top and slides in.
 export default function NewsletterSection({ photo = false }: { photo?: boolean }) {
   return (
     <section id="newsletter" className="px-4 sm:px-6 py-16 sm:py-20 md:py-24" style={{ backgroundColor: '#1F3A4D' }}>
@@ -51,12 +51,15 @@ export default function NewsletterSection({ photo = false }: { photo?: boolean }
 
         {/* Right: form (on the home page over a photo) */}
         {photo ? (
-          <Reveal from="right" className="relative">
-            <PhotoSlot slot="newsletter" alt="A business owner reading an update on her phone over coffee" className="w-full h-[280px] sm:h-[360px] lg:h-[560px] rounded-3xl" />
-            <div className="relative -mt-16 mx-3 sm:mx-6 lg:mx-0 lg:mt-0 lg:absolute lg:-left-28 lg:bottom-8 lg:w-[320px] bg-white rounded-2xl p-6 sm:p-7 shadow-2xl">
-              <p className="text-xl font-bold mb-1" style={{ color: '#2C3E50' }}>Subscribe</p>
-              <p className="text-sm mb-5" style={{ color: '#5A6C7D' }}>Get the newsletter in your inbox. Unsubscribe any time.</p>
-              <NewsletterSignup />
+          <Reveal from="right">
+            {/* One card: photo on top, form below (Jeffrey 6 Dec: the floating box looked odd) */}
+            <div className="bg-white rounded-3xl overflow-hidden shadow-2xl max-w-lg lg:ml-auto">
+              <PhotoSlot slot="newsletter" alt="A business owner reading an update on her phone over coffee" position="center 25%" className="w-full h-[200px] sm:h-[240px]" />
+              <div className="p-6 sm:p-8">
+                <p className="text-xl font-bold mb-1" style={{ color: '#2C3E50' }}>Subscribe</p>
+                <p className="text-sm mb-5" style={{ color: '#5A6C7D' }}>Get the newsletter in your inbox. Unsubscribe any time.</p>
+                <NewsletterSignup />
+              </div>
             </div>
           </Reveal>
         ) : (
