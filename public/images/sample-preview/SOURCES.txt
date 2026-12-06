@@ -1,0 +1,11 @@
+SAMPLE PHOTOS FOR THE PREVIEW ONLY (branch home-redesign-preview). NEVER MERGE TO main.
+Before go-live these are replaced by photos made with the August OpenAI key
+(claude-workspace/marketing/august-website-photos/make-photos.js, run on the PC).
+
+hero.jpg      "Free close two people hands", rawpixel, CC0  https://www.rawpixel.com/image/5927609
+deadlines.jpg "Apple's macbook, digital device, location", rawpixel, CC0  https://www.rawpixel.com/image/6112785
+services.jpg  "Modern office, green workplace", rawpixel, CC0  https://www.rawpixel.com/image/8752669
+why.jpg       "Free hand shaking business meeting", rawpixel, CC0  https://www.rawpixel.com/image/5926299
+closing.jpg   "Kuala Lumpur Skyline at dusk", Zukiman Mohamad (Pexels), CC0, via Wikimedia Commons
+              https://commons.wikimedia.org/w/index.php?curid=59106654
+(The rawpixel files are the same set used in claude-workspace/kirakira/website-v3-a-photo, found via Openverse.)

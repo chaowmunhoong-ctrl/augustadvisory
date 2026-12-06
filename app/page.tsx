@@ -1,192 +1,320 @@
 import React from 'react';
 import Link from 'next/link';
-import FadeIn from './components/FadeIn';
-import TealLine from './components/TealLine';
-import TrackedLink from './components/TrackedLink';
 import NewsletterSection from './components/NewsletterSection';
 import LineIcon, { IconBadge } from './components/LineIcon';
+import PhotoSlot from './components/PhotoSlot';
+import NextFilingDay from './components/NextFilingDay';
+import { on7th, on15th, yearly, perMonth, totals, extras } from './lib/deadlines';
 
-const serviceIcon: Record<string, string> = {
-  'CFO Advisory': 'cfo', 'Financial Operations': 'financial', 'Taxation': 'taxation', 'Payroll & Compliance': 'payroll',
-  'Corporate Secretarial': 'secretarial', 'Stamp Duty & e-Stamping': 'estamp', 'Training & Advisory Workshops': 'training',
-};
-const serviceLink: Record<string, string> = {
-  'CFO Advisory': 'cfo', 'Financial Operations': 'financial', 'Taxation': 'taxation', 'Payroll & Compliance': 'payroll',
-  'Corporate Secretarial': 'secretarial', 'Stamp Duty & e-Stamping': 'estamp', 'Training & Advisory Workshops': 'einvoice',
-};
-const featureIcon: Record<string, string> = {
-  'One-Stop Advisory Partner': 'onestop', 'Tailored to Your Business': 'tailored', 'Built for Malaysian Businesses': 'malaysia',
-};
+// Home page redesign (job #103, 6 Dec 2026, preview branch home-redesign-preview).
+// Rules: real photos (PhotoSlot), one memorable part (the 95 deadlines calendar), quiet everywhere else,
+// no movement (Jeffrey 2026-11-22), no doodle or cartoon, sentence-case headings.
+
+const TEAL = '#348981';
+const NAVY = '#2C3E50';
+const GREY = '#5A6C7D';
+const LINE = '#E3EAED';
+const AMBER = '#D9A441';
 
 const services = [
-  {
-    title: 'CFO Advisory',
-    description: 'CFO-level strategic thinking without the full-time cost, built for businesses that want to grow smarter.',
-    icon: '📊'
-  },
-  {
-    title: 'Financial Operations',
-    description: 'Accurate books, timely reports, and organized records so you always know where your business stands.',
-    icon: '💼'
-  },
-  {
-    title: 'Taxation',
-    description: 'Stay compliant and minimize your tax liability, from corporate filings to e-Invoice readiness.',
-    icon: '📋'
-  },
-  {
-    title: 'Payroll & Compliance',
-    description: 'Accurate payroll processing and on-time statutory submissions including EPF, SOCSO, EIS, PCB, and more.',
-    icon: '👥'
-  },
-  {
-    title: 'Corporate Secretarial',
-    description: 'From company incorporation to annual SSM filings, we keep your business legally compliant.',
-    icon: '🏢'
-  },
-  {
-    title: 'Stamp Duty & e-Stamping',
-    description: 'Fast and accurate electronic stamping for tenancy agreements, loan agreements, and statutory documents.',
-    icon: '🔏'
-  },
-  {
-    title: 'Training & Advisory Workshops',
-    description: 'Practical workshops on e-Invoice compliance, accounting software (SQL, Xero, Bukku), and tax awareness for SMEs.',
-    icon: '📱'
-  },
+  { id: 'cfo', icon: 'cfo', title: 'CFO Advisory', text: 'CFO-level thinking without the full-time cost: budgets, forecasts, cost control and better decisions.' },
+  { id: 'financial', icon: 'financial', title: 'Financial Operations', text: 'Accurate books, monthly reports and clean records, so you always know where the business stands.' },
+  { id: 'taxation', icon: 'taxation', title: 'Taxation', text: 'Corporate tax filings, tax estimates, withholding tax, SST and e-Invoice readiness.' },
+  { id: 'payroll', icon: 'payroll', title: 'Payroll & Compliance', text: 'Monthly payroll with EPF, SOCSO, EIS and PCB submitted on time, plus Form E and EA each year.' },
+  { id: 'secretarial', icon: 'secretarial', title: 'Corporate Secretarial', text: 'Company incorporation, annual SSM filings, resolutions and statutory records.' },
+  { id: 'estamp', icon: 'estamp', title: 'Stamp Duty & e-Stamping', text: 'Fast, accurate e-Stamping of tenancy, loan, employment and other agreements.' },
+  { id: 'einvoice', icon: 'training', title: 'Training & Workshops', text: 'Practical sessions on e-Invoice, SQL, Xero and Bukku, and tax awareness for SME owners.' },
 ];
 
-const features = [
-  {
-    title: 'One-Stop Advisory Partner',
-    description: 'From accounting to CFO strategy, everything your business needs is under one roof.',
-    icon: '🏆'
-  },
-  {
-    title: 'Tailored to Your Business',
-    description: 'No cookie-cutter solutions. We take the time to understand your business before we advise.',
-    icon: '🎯'
-  },
-  {
-    title: 'Built for Malaysian Businesses',
-    description: 'Deep knowledge of local regulations, tax laws, and compliance requirements so you never have to worry about falling behind.',
-    icon: '🇲🇾'
-  },
+const reasons = [
+  { icon: 'onestop', title: 'One partner for the whole finance side', text: 'Books, payroll, tax, SST, secretarial and CFO advice under one roof, so nothing falls between two providers.' },
+  { icon: 'tailored', title: 'We learn your business first', text: 'No cookie-cutter packages. We look at how you work today, then recommend only what you need.' },
+  { icon: 'malaysia', title: 'Built for Malaysian rules', text: 'LHDN, KWSP, PERKESO, HRD Corp, Customs and SSM requirements are our everyday work.' },
 ];
+
+const maxMonth = Math.max(...perMonth.map(m => m.total));
+
+function DateTile({ day, label }: { day: string; label: string }) {
+  return (
+    <div className="flex items-center gap-4 mb-5">
+      <div className="w-[84px] h-[76px] rounded-xl bg-white border flex flex-col overflow-hidden flex-shrink-0" style={{ borderColor: LINE }}>
+        <span className="text-[11px] font-semibold text-white text-center py-1" style={{ backgroundColor: TEAL }}>{label}</span>
+        <span className="flex-1 flex items-center justify-center text-2xl font-bold" style={{ color: NAVY }}>{day}</span>
+      </div>
+      <div className="h-px flex-1" style={{ backgroundColor: LINE }} />
+    </div>
+  );
+}
+
+function ItemList({ items }: { items: { name: string; what: string }[] }) {
+  return (
+    <ul className="space-y-3">
+      {items.map(i => (
+        <li key={i.name}>
+          <span className="block font-semibold" style={{ color: NAVY }}>{i.name}</span>
+          <span className="block text-sm leading-relaxed" style={{ color: GREY }}>{i.what}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 export default function Home() {
   return (
-    <div style={{ backgroundColor: '#F0FFFE' }}>
-      {/* Hero Section */}
-      <section
-        className="relative w-full flex items-center overflow-hidden"
-        style={{ minHeight: '600px' }}
-      >
-        {/* Ken Burns background */}
-        <div
-          className="absolute inset-0 hero-bg"
-          style={{
-            backgroundImage: 'url(/Images/hero-image.png)',
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
-          }}
-        />
+    <div className="bg-white" style={{ fontFamily: 'var(--font-geist-sans), Arial, sans-serif' }}>
 
-        {/* Overlay */}
-        <div className="absolute inset-0" style={{ background: 'linear-gradient(to left, rgba(255,255,255,0.96) 30%, rgba(255,255,255,0.3) 55%, rgba(255,255,255,0) 70%)' }} />
-        {/* Phones: the text sits over the photo, so add an even white layer to keep it readable */}
-        <div className="absolute inset-0 sm:hidden" style={{ background: 'rgba(255,255,255,0.85)' }} />
-
-        {/* Text block on the right */}
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-10 flex justify-end">
-          <div className="w-full sm:w-1/2 lg:w-2/5 text-left py-16">
-            <p className="hero-text-1 text-lg font-bold tracking-widest uppercase mb-4" style={{ color: '#348981' }}>
-              Accounting & CFO Advisory
-            </p>
-            <h1 className="hero-text-2 text-4xl sm:text-5xl font-extrabold mb-5 leading-tight uppercase" style={{ color: '#2C3E50' }}>
-              Professional & Trusted Accounting
+      {/* Hero: words left, a real photo right, with the next filing day on it */}
+      <section className="px-4 sm:px-6 pt-10 sm:pt-14 lg:pt-20 pb-16 lg:pb-24">
+        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <div className="lg:col-span-6">
+            <h1 className="text-4xl sm:text-5xl lg:text-[3.4rem] font-bold leading-[1.08] tracking-tight mb-6" style={{ color: NAVY }}>
+              Accounting, tax and CFO advice for Malaysian businesses
             </h1>
-            <p className="hero-text-3 text-base sm:text-lg leading-relaxed mb-8" style={{ color: '#5A6C7D' }}>
-              August Advisory is your one-stop business advisory partner, helping Malaysian businesses stay compliant, operate efficiently, and grow with confidence.
+            <p className="text-lg leading-relaxed mb-8 max-w-xl" style={{ color: GREY }}>
+              August Advisory keeps your books, payroll and filings in order and on time, and gives you the financial thinking to grow with confidence.
             </p>
-            <div className="hero-text-4 flex flex-wrap gap-4">
-              <Link href="/contact"
-                className="inline-block px-8 py-3 rounded-full font-bold text-white hover:opacity-90 transition"
-                style={{ backgroundColor: '#348981' }}
-              >
-                Contact Us
-              </Link>
+            <div className="flex flex-col sm:flex-row gap-3 mb-10">
+              <Link href="/contact" className="inline-flex justify-center px-7 py-3.5 rounded-full font-semibold text-white hover:opacity-90 transition" style={{ backgroundColor: TEAL }}>Book a consultation</Link>
+              <a href="https://wa.me/60102462151" className="inline-flex justify-center px-7 py-3.5 rounded-full font-semibold border transition hover:bg-[#E8F5F3]" style={{ borderColor: TEAL, color: TEAL }}>WhatsApp 010-246 2151</a>
+            </div>
+            <dl className="grid sm:grid-cols-3 gap-5 pt-8 border-t" style={{ borderColor: LINE }}>
+              {[
+                ['Offices', 'Klang head office and Mid Valley, Kuala Lumpur'],
+                ['Under one roof', 'Books, payroll, tax, SST and e-Stamping'],
+                ['Software', 'SQL Account, Xero and Bukku'],
+              ].map(([t, d]) => (
+                <div key={t}>
+                  <dt className="text-sm font-semibold mb-1" style={{ color: TEAL }}>{t}</dt>
+                  <dd className="text-sm leading-relaxed" style={{ color: GREY }}>{d}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <div className="lg:col-span-6 relative">
+            <PhotoSlot slot="hero" priority alt="Two colleagues reviewing documents together at a desk" className="w-full h-[320px] sm:h-[440px] lg:h-[540px] rounded-3xl" />
+            <div className="absolute left-4 bottom-4 sm:left-6 sm:bottom-6">
+              <NextFilingDay />
             </div>
           </div>
         </div>
       </section>
 
-      {/* Services Overview */}
-      <section className="py-16 sm:py-20 md:py-24 px-4 sm:px-6 bg-white">
+      {/* 95 deadlines: the one bold part of the page */}
+      <section id="deadlines" className="px-4 sm:px-6 py-16 sm:py-20 lg:py-24" style={{ backgroundColor: '#F4F8F8' }}>
         <div className="max-w-6xl mx-auto">
-          <div className="max-w-2xl mb-10 sm:mb-14">
-            <p className="text-sm font-bold tracking-[0.18em] uppercase mb-3" style={{ color: '#348981' }}>What we do</p>
-            <h2 className="text-3xl sm:text-4xl font-bold mb-4 leading-tight" style={{ color: '#2C3E50' }}>Our Services</h2>
-            <p className="text-base sm:text-lg leading-relaxed" style={{ color: '#5A6C7D' }}>
-              From day-to-day bookkeeping to strategic CFO advisory, we handle the financial side of your business so you can focus on what matters most.
-            </p>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {services.map(service => (
-              <Link key={service.title} href={`/services#${serviceLink[service.title]}`}
-                className="group flex flex-col p-6 rounded-2xl border bg-white transition-colors duration-200 hover:border-[#348981] hover:shadow-md"
-                style={{ borderColor: '#E3EAED' }}>
-                <IconBadge name={serviceIcon[service.title]} />
-                <h3 className="text-lg font-semibold mt-5 mb-2" style={{ color: '#2C3E50' }}>{service.title}</h3>
-                <p className="text-sm leading-relaxed mb-5" style={{ color: '#5A6C7D' }}>{service.description}</p>
-                <span className="mt-auto inline-flex items-center gap-1 text-sm font-semibold" style={{ color: '#348981' }}>Learn more <LineIcon name="arrow" size={16} /></span>
-              </Link>
-            ))}
-            {/* 8th tile fills the grid: help choosing */}
-            <div className="flex flex-col p-6 rounded-2xl" style={{ backgroundColor: '#2C3E50' }}>
-              <h3 className="text-lg font-semibold mb-2 text-white">Not sure where to start?</h3>
-              <p className="text-sm leading-relaxed mb-5" style={{ color: '#C9D6DF' }}>Every business is different. Reach out and we&apos;ll recommend the right combination of services for your stage, industry and goals.</p>
-              <Link href="/contact" className="mt-auto inline-flex items-center justify-center px-5 py-2.5 rounded-full font-semibold text-sm text-white hover:opacity-90 transition" style={{ backgroundColor: '#348981' }}>Book a Consultation</Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Why Choose Us */}
-      <section className="py-16 sm:py-20 md:py-24 px-4 sm:px-6" style={{ backgroundColor: '#F4F8F8' }}>
-        <div className="max-w-6xl mx-auto">
-          <div className="max-w-2xl mb-10 sm:mb-14">
-            <p className="text-sm font-bold tracking-[0.18em] uppercase mb-3" style={{ color: '#348981' }}>Why choose us</p>
-            <h2 className="text-3xl sm:text-4xl font-bold mb-4 leading-tight" style={{ color: '#2C3E50' }}>Why August Advisory?</h2>
-            <p className="text-base sm:text-lg leading-relaxed" style={{ color: '#5A6C7D' }}>
-              We don&apos;t just crunch numbers. We help you make better decisions, stay compliant, and build a stronger business.
-            </p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            {features.map(feature => (
-              <div key={feature.title} className="h-full p-7 rounded-2xl bg-white border" style={{ borderColor: '#E3EAED' }}>
-                <IconBadge name={featureIcon[feature.title]} />
-                <h3 className="text-lg font-semibold mt-5 mb-2" style={{ color: '#2C3E50' }}>{feature.title}</h3>
-                <p className="text-base leading-relaxed" style={{ color: '#5A6C7D' }}>{feature.description}</p>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center mb-14">
+            <div className="lg:col-span-7">
+              <h2 className="text-3xl sm:text-4xl font-bold leading-tight tracking-tight mb-5" style={{ color: NAVY }}>
+                A typical company has 95 submission deadlines a year
+              </h2>
+              <p className="text-lg leading-relaxed mb-8 max-w-2xl" style={{ color: GREY }}>
+                That is a company with staff, SST registration and e-Invoicing. Almost two deadlines every week, before the day-to-day bookkeeping, payments and month-end closing even start.
+              </p>
+              <div className="flex items-end gap-6 mb-4">
+                <span className="text-7xl sm:text-8xl font-bold leading-none tracking-tight" style={{ color: TEAL }}>{totals.all}</span>
+                <span className="text-sm pb-2" style={{ color: GREY }}>submissions<br />in one year</span>
               </div>
-            ))}
+              {/* One block per deadline */}
+              <div className="flex flex-wrap gap-[3px] max-w-xl mb-4" aria-hidden="true">
+                {Array.from({ length: totals.all }).map((_, i) => (
+                  <span key={i} className="w-[14px] h-[14px] rounded-[3px]"
+                    style={{ backgroundColor: i < totals.monthly ? NAVY : i < totals.monthly + totals.sst ? TEAL : AMBER }} />
+                ))}
+              </div>
+              <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm" style={{ color: GREY }}>
+                <li className="flex items-center gap-2"><span className="w-3 h-3 rounded-sm" style={{ backgroundColor: NAVY }} />{totals.monthly} monthly (7 a month)</li>
+                <li className="flex items-center gap-2"><span className="w-3 h-3 rounded-sm" style={{ backgroundColor: TEAL }} />{totals.sst} SST returns</li>
+                <li className="flex items-center gap-2"><span className="w-3 h-3 rounded-sm" style={{ backgroundColor: AMBER }} />{totals.yearly} yearly</li>
+              </ul>
+            </div>
+            <div className="lg:col-span-5">
+              <PhotoSlot slot="deadlines" alt="Calculator, glasses and laptop on an accountant's desk" className="w-full h-[260px] sm:h-[360px] lg:h-[440px] rounded-3xl" />
+            </div>
+          </div>
+
+          {/* The calendar: what falls on which day */}
+          <div className="grid md:grid-cols-3 gap-5 mb-5">
+            <div className="rounded-2xl bg-white border p-6 sm:p-7" style={{ borderColor: LINE }}>
+              <DateTile day="15" label="Every month" />
+              <h3 className="text-lg font-bold mb-4" style={{ color: NAVY }}>Five on the 15th</h3>
+              <ItemList items={on15th} />
+            </div>
+            <div className="rounded-2xl bg-white border p-6 sm:p-7" style={{ borderColor: LINE }}>
+              <DateTile day="7" label="Every month" />
+              <h3 className="text-lg font-bold mb-4" style={{ color: NAVY }}>Two on the 7th, since e-Invoicing</h3>
+              <ItemList items={on7th} />
+              <div className="mt-8 pt-6 border-t" style={{ borderColor: LINE }}>
+                <h3 className="text-lg font-bold mb-2" style={{ color: NAVY }}>SST-02, every two months</h3>
+                <p className="text-sm leading-relaxed" style={{ color: GREY }}>Sales or service tax return and payment, by the last day of the month after each two-month period. Six a year.</p>
+              </div>
+            </div>
+            <div className="rounded-2xl bg-white border p-6 sm:p-7" style={{ borderColor: LINE }}>
+              <DateTile day="5" label="Once a year" />
+              <h3 className="text-lg font-bold mb-4" style={{ color: NAVY }}>Five yearly submissions</h3>
+              <ul className="space-y-3">
+                {yearly.map(y => (
+                  <li key={y.name}>
+                    <span className="block font-semibold" style={{ color: NAVY }}>{y.name}</span>
+                    <span className="block text-sm" style={{ color: GREY }}>{y.when}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          {/* The year: no quiet month */}
+          <div className="rounded-2xl bg-white border p-6 sm:p-8 mb-5" style={{ borderColor: LINE }}>
+            <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 mb-8">
+              <h3 className="text-xl font-bold" style={{ color: NAVY }}>No quiet month. March is the busiest.</h3>
+              <p className="text-sm" style={{ color: GREY }}>Submissions due in each month</p>
+            </div>
+            <div className="grid grid-cols-12 gap-1.5 sm:gap-3 items-end h-56" role="img"
+              aria-label={'Submissions per month: ' + perMonth.map(m => `${m.month} ${m.total}`).join(', ')}>
+              {perMonth.map(m => {
+                const busiest = m.total === maxMonth;
+                const unit = 100 / maxMonth;
+                return (
+                  <div key={m.month} className="flex flex-col items-center justify-end h-full">
+                    <span className="text-xs sm:text-sm font-bold mb-1.5" style={{ color: busiest ? TEAL : NAVY }}>{m.total}</span>
+                    <div className="w-full max-w-[44px] flex flex-col justify-end rounded-md overflow-hidden" style={{ height: `${m.total * unit}%` }}>
+                      {m.yearly > 0 && <span style={{ flex: m.yearly, backgroundColor: AMBER }} />}
+                      {m.sst > 0 && <span style={{ flex: m.sst, backgroundColor: TEAL }} />}
+                      <span style={{ flex: m.monthly, backgroundColor: busiest ? '#22313F' : NAVY, opacity: busiest ? 1 : 0.85 }} />
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+            <div className="grid grid-cols-12 gap-1.5 sm:gap-3 mt-2">
+              {perMonth.map(m => (
+                <span key={m.month} className="text-[11px] sm:text-xs text-center font-medium" style={{ color: m.total === maxMonth ? TEAL : GREY }}>{m.month}</span>
+              ))}
+            </div>
+          </div>
+
+          {/* Not counted */}
+          <div className="rounded-2xl border p-6 sm:p-8 mb-6" style={{ borderColor: LINE, backgroundColor: '#FBFCFC' }}>
+            <h3 className="text-lg font-bold mb-1" style={{ color: NAVY }}>Not in the 95</h3>
+            <p className="text-sm mb-5" style={{ color: GREY }}>These come up when something happens in the business, so nobody can put them in the calendar ahead of time.</p>
+            <div className="grid md:grid-cols-3 gap-5">
+              {extras.map(e => (
+                <div key={e.name}>
+                  <span className="block font-semibold" style={{ color: NAVY }}>{e.name}</span>
+                  <span className="block text-sm leading-relaxed" style={{ color: GREY }}>{e.what}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <p className="text-xs leading-relaxed max-w-4xl mb-12" style={{ color: '#7A8B99' }}>
+            How we counted: a company with employees, registered with HRD Corp and for SST, issuing consolidated e-Invoices, with a December financial year end.
+            SST taxable periods assumed as January to February, March to April and so on, so returns fall due in odd months.
+            Yearly dates and the busiest month change with your financial year end and SST periods. Due dates follow LHDN, KWSP, PERKESO, HRD Corp and Royal Malaysian Customs rules and may move for weekends or public holidays.
+            For illustration only, not advice for your company.
+          </p>
+
+          {/* Soft close: who can keep the calendar */}
+          <div className="rounded-3xl p-8 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center" style={{ backgroundColor: '#1F3A4D' }}>
+            <div className="lg:col-span-5">
+              <h3 className="text-2xl sm:text-3xl font-bold leading-tight text-white mb-4">What if someone else kept the calendar?</h3>
+              <p className="leading-relaxed mb-6" style={{ color: '#C9D6DF' }}>The hard part is not the work. It is never missing one. We take these off your team&apos;s desk and file them on time.</p>
+              <div className="flex flex-wrap gap-3">
+                <a href="https://wa.me/60102462151" className="inline-flex justify-center whitespace-nowrap px-6 py-3 rounded-full font-semibold text-white hover:opacity-90 transition" style={{ backgroundColor: TEAL }}>WhatsApp 010-246 2151</a>
+                <Link href="/contact" className="inline-flex justify-center whitespace-nowrap px-6 py-3 rounded-full font-semibold border border-white/40 text-white hover:bg-white/10 transition">Book a consultation</Link>
+              </div>
+            </div>
+            <div className="lg:col-span-7 grid sm:grid-cols-2 gap-3">
+              {[
+                ['payroll', 'Payroll & Compliance', 'EPF, SOCSO, EIS, HRDF, PCB, Form E and EA', '/services#payroll'],
+                ['taxation', 'Taxation', 'CP204, Form C, CP58, withholding tax and e-Invoice', '/services#taxation'],
+                ['rules', 'SST', 'SST-02 returns every two months', '/services#taxation'],
+                ['estamp', 'Stamp Duty & e-Stamping', 'Agreements stamped on LHDN’s portal', '/services#estamp'],
+              ].map(([icon, t, d, href]) => (
+                <Link key={t} href={href} className="flex gap-4 items-start rounded-2xl p-5 transition hover:bg-white/10" style={{ backgroundColor: 'rgba(255,255,255,0.06)' }}>
+                  <IconBadge name={icon} dark />
+                  <span>
+                    <span className="block font-semibold text-white">{t}</span>
+                    <span className="block text-sm leading-relaxed" style={{ color: '#AFC1CC' }}>{d}</span>
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Services: one photo, then a clean list */}
+      <section className="px-4 sm:px-6 py-16 sm:py-20 lg:py-24">
+        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
+          <div className="lg:col-span-5">
+            <h2 className="text-3xl sm:text-4xl font-bold leading-tight tracking-tight mb-5" style={{ color: NAVY }}>Our services</h2>
+            <p className="text-lg leading-relaxed mb-8" style={{ color: GREY }}>
+              From day-to-day bookkeeping to CFO advice, we handle the financial side of the business so you can focus on running it.
+            </p>
+            <PhotoSlot slot="services" alt="A bright, modern open-plan office" className="w-full h-[240px] sm:h-[320px] lg:h-[420px] rounded-3xl" />
+          </div>
+          <div className="lg:col-span-7">
+            <ul className="divide-y border-y" style={{ borderColor: LINE }}>
+              {services.map(s => (
+                <li key={s.id} style={{ borderColor: LINE }}>
+                  <Link href={`/services#${s.id}`} className="group flex gap-5 items-start py-5 sm:py-6">
+                    <IconBadge name={s.icon} />
+                    <span className="flex-1">
+                      <span className="block text-lg font-semibold mb-1 group-hover:underline underline-offset-4" style={{ color: NAVY }}>{s.title}</span>
+                      <span className="block text-sm sm:text-base leading-relaxed" style={{ color: GREY }}>{s.text}</span>
+                    </span>
+                    <span className="mt-3 flex-shrink-0" style={{ color: TEAL }}><LineIcon name="arrow" size={20} /></span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6 text-base" style={{ color: GREY }}>
+              Not sure which you need? <Link href="/contact" className="font-semibold underline underline-offset-4" style={{ color: TEAL }}>Book a consultation</Link> and we will recommend the right mix for your stage and industry.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Why August: words and a photo */}
+      <section className="px-4 sm:px-6 py-16 sm:py-20 lg:py-24" style={{ backgroundColor: '#F4F8F8' }}>
+        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <div className="lg:col-span-6 order-2 lg:order-1">
+            <PhotoSlot slot="why" alt="A client and an adviser shaking hands across a desk" className="w-full h-[260px] sm:h-[360px] lg:h-[460px] rounded-3xl" />
+          </div>
+          <div className="lg:col-span-6 order-1 lg:order-2">
+            <h2 className="text-3xl sm:text-4xl font-bold leading-tight tracking-tight mb-5" style={{ color: NAVY }}>Why businesses choose August Advisory</h2>
+            <p className="text-lg leading-relaxed mb-8" style={{ color: GREY }}>We do more than keep the numbers. We help you make better decisions, stay compliant and build a stronger business.</p>
+            <ul className="space-y-6">
+              {reasons.map(r => (
+                <li key={r.title} className="flex gap-4">
+                  <IconBadge name={r.icon} />
+                  <span>
+                    <span className="block text-lg font-semibold mb-1" style={{ color: NAVY }}>{r.title}</span>
+                    <span className="block leading-relaxed" style={{ color: GREY }}>{r.text}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
 
       <NewsletterSection />
 
-      {/* CTA Section */}
-      <section className="py-16 sm:py-20 px-4 sm:px-6 bg-white">
-        <div className="max-w-4xl mx-auto text-center">
-          <p className="text-sm font-bold tracking-[0.18em] uppercase mb-3" style={{ color: '#348981' }}>Get started</p>
-          <h2 className="text-3xl sm:text-4xl font-bold mb-4 leading-tight" style={{ color: '#2C3E50' }}>Ready to Get Started?</h2>
-          <p className="mb-8 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto" style={{ color: '#5A6C7D' }}>
-            Reach out today and let&apos;s have a conversation about your business goals. We&apos;ll recommend the right approach based on where you are and where you want to go.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <Link href="/contact" className="px-8 py-3 rounded-full font-semibold text-white hover:opacity-90 transition" style={{ backgroundColor: '#348981' }}>Book a Consultation</Link>
-            <a href="https://wa.me/60102462151" className="px-8 py-3 rounded-full font-semibold border transition hover:bg-[#E8F5F3]" style={{ borderColor: '#348981', color: '#348981' }}>WhatsApp 010-246 2151</a>
+      {/* Closing: Kuala Lumpur photo */}
+      <section className="relative px-4 sm:px-6 py-20 sm:py-28 overflow-hidden">
+        <PhotoSlot slot="closing" alt="" className="absolute inset-0 w-full h-full" position="center 40%" />
+        <div className="absolute inset-0" style={{ background: 'linear-gradient(90deg, rgba(31,58,77,0.94) 0%, rgba(31,58,77,0.82) 55%, rgba(31,58,77,0.55) 100%)' }} />
+        <div className="relative max-w-6xl mx-auto">
+          <div className="max-w-xl">
+            <h2 className="text-3xl sm:text-4xl font-bold leading-tight tracking-tight text-white mb-4">Let&apos;s talk about your business</h2>
+            <p className="text-lg leading-relaxed mb-8" style={{ color: '#D5E0E6' }}>
+              Tell us where you are and where you want to go. We will recommend the right approach, with no obligation.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-3">
+              <Link href="/contact" className="inline-flex justify-center px-7 py-3.5 rounded-full font-semibold text-white hover:opacity-90 transition" style={{ backgroundColor: TEAL }}>Book a consultation</Link>
+              <a href="https://wa.me/60102462151" className="inline-flex justify-center px-7 py-3.5 rounded-full font-semibold border border-white/50 text-white hover:bg-white/10 transition">WhatsApp 010-246 2151</a>
+            </div>
           </div>
         </div>
       </section>
