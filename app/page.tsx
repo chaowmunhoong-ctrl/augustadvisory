@@ -6,6 +6,7 @@ import PhotoSlot, { photoFor } from './components/PhotoSlot';
 import { totals } from './lib/deadlines';
 import Reveal from './components/Reveal';
 import CountUp from './components/CountUp';
+import Parallax from './components/Parallax';
 
 // Home page (job #103, round 2, Jeffrey 6 Dec 2026): the live design kept, with a new hero photo,
 // a photo on each service tile and one short "95 deadlines" band. Photos: public/images/photos/,
@@ -173,8 +174,10 @@ export default function Home() {
       {/* 95 deadlines: one short band in its own soft teal colour (Jeffrey 6 Dec: keep it short, numbers that run) */}
       <section className="py-16 sm:py-20 md:py-24 px-4 sm:px-6" style={{ backgroundColor: '#E6F2F0' }}>
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          <Reveal from="left" className="lg:col-span-5">
-            <PhotoSlot slot="deadlines" alt="A desk calendar with dates circled, a calculator and a coffee" className="w-full h-[240px] sm:h-[320px] rounded-2xl shadow-lg" />
+          <Reveal from="wipe" className="lg:col-span-5 rounded-3xl shadow-lg">
+            <Parallax className="rounded-3xl h-[240px] sm:h-[320px]">
+              <PhotoSlot slot="deadlines" alt="A desk calendar with dates circled, a calculator and a coffee" className="w-full h-full" />
+            </Parallax>
           </Reveal>
           <Reveal from="right" className="lg:col-span-7">
             <p className="text-sm font-bold tracking-[0.18em] uppercase mb-3" style={{ color: '#348981' }}>Compliance calendar</p>
@@ -205,8 +208,10 @@ export default function Home() {
       {/* Why Choose Us: white, photo slides in from the left */}
       <section className="py-16 sm:py-20 md:py-24 px-4 sm:px-6 bg-white">
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-          <Reveal from="left" className="lg:col-span-5">
-            <PhotoSlot slot="why" alt="An adviser going through the accounts with a business owner in his office" className="w-full h-[320px] sm:h-[420px] lg:h-[520px] rounded-3xl shadow-lg" />
+          <Reveal from="wipe" className="lg:col-span-5 rounded-3xl shadow-lg">
+            <Parallax className="rounded-3xl h-[320px] sm:h-[420px] lg:h-[520px]">
+              <PhotoSlot slot="why" alt="An adviser going through the accounts with a business owner in her office" className="w-full h-full" />
+            </Parallax>
           </Reveal>
           <Reveal from="right" className="lg:col-span-7">
             <p className="text-sm font-bold tracking-[0.18em] uppercase mb-3" style={{ color: '#348981' }}>Why choose us</p>
@@ -229,11 +234,13 @@ export default function Home() {
         </div>
       </section>
 
-      <NewsletterSection photo />
+      <NewsletterSection />
 
       {/* CTA: team photo, white fade on the left for the words (like the hero) */}
       <section className="relative py-20 sm:py-28 px-4 sm:px-6 overflow-hidden">
-        <PhotoSlot slot="closing" alt="" className="absolute inset-0 w-full h-full" position="right center" />
+        <Parallax strength={0.18} className="absolute inset-0">
+          <PhotoSlot slot="closing" alt="" className="w-full h-full" position="right center" />
+        </Parallax>
         <div className="absolute inset-0" style={{ background: 'linear-gradient(to right, rgba(255,255,255,0.97) 35%, rgba(255,255,255,0.75) 55%, rgba(255,255,255,0) 75%)' }} />
         <div className="absolute inset-0 sm:hidden" style={{ background: 'rgba(255,255,255,0.85)' }} />
         <Reveal from="left" className="relative max-w-6xl mx-auto">

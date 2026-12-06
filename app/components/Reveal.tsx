@@ -6,7 +6,7 @@ import { useEffect, useRef } from 'react';
 // Home page only; the old "no movement" rule (22 Nov) still holds on the other pages.
 // Visitors with "reduce motion" switched on see everything still (globals.css).
 export default function Reveal({ children, from = 'up', delay = 0, className = '' }: {
-  children: React.ReactNode; from?: 'left' | 'right' | 'up'; delay?: number; className?: string;
+  children: React.ReactNode; from?: 'left' | 'right' | 'up' | 'wipe'; delay?: number; className?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {

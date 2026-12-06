@@ -97,8 +97,8 @@ body {
 
 /* Hero animations */
 @keyframes kenBurns {
-  0%   { transform: scale(1); }
-  100% { transform: scale(1.08); }
+  0%   { transform: scale(1.02) translate(0, 0); }
+  100% { transform: scale(1.12) translate(-1.5%, -1%); }
 }
 
 @keyframes heroFadeUp {
@@ -107,7 +107,7 @@ body {
 }
 
 .hero-bg {
-  animation: kenBurns 6s ease-in-out infinite alternate;
+  animation: kenBurns 22s ease-in-out infinite alternate; /* slow cinematic drift (Jeffrey 6 Dec: hero must move) */
 }
 
 .hero-text-1 {
@@ -145,7 +145,7 @@ body {
 
 /* No movement (Jeffrey, 2026-11-22): content shows still, straight away */
 .fade-up, .fade-up.visible { opacity: 1 !important; transform: none !important; transition: none !important; }
-.phone-ring, .float-phone, .glow-pulse, .slide-in-right, .hero-bg, .hero-text-1, .hero-text-2, .hero-text-3, .hero-text-4 { animation: none !important; opacity: 1 !important; transform: none !important; }
+.phone-ring, .float-phone, .glow-pulse, .slide-in-right { animation: none !important; opacity: 1 !important; transform: none !important; }
 .teal-line { width: 2.5rem !important; transition: none !important; }
 
 
@@ -158,4 +158,12 @@ body {
 .rv.rv-ready.rv-in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
   .rv.rv-ready, .rv.rv-ready.rv-in { opacity: 1; transform: none; transition: none; }
+}
+
+/* Photo wipe: opens from left to right as it comes into view (Reveal from="wipe") */
+.rv.rv-ready.rv-wipe { opacity: 1; transform: none; clip-path: inset(0 100% 0 0 round 1.5rem); transition: clip-path 1.2s cubic-bezier(0.65, 0, 0.35, 1); }
+.rv.rv-ready.rv-wipe.rv-in { clip-path: inset(0 0 0 0 round 1.5rem); }
+@media (prefers-reduced-motion: reduce) {
+  .hero-bg, .hero-text-1, .hero-text-2, .hero-text-3, .hero-text-4 { animation: none !important; opacity: 1 !important; transform: none !important; }
+  .rv.rv-ready.rv-wipe { clip-path: none; transition: none; }
 }
