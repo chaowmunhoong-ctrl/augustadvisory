@@ -20,7 +20,13 @@ export default function Reveal({ children, from = 'up', delay = 0, className = '
       if (e.isIntersecting) { inn.classList.add('rv-in'); io.disconnect(); }
     }, { threshold: 0.15 });
     io.observe(el);
-    return () => io.disconnect();
+    // Already on screen when the page opens (e.g. the top photo): open it straight away,
+    // without waiting for the observer, which some browsers delay until the first scroll.
+    const t = window.setTimeout(() => {
+      const r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight * 0.9 && r.bottom > 0) { inn.classList.add('rv-in'); io.disconnect(); }
+    }, 60);
+    return () => { io.disconnect(); window.clearTimeout(t); };
   }, []);
   return (
     <div ref={ref} className={className}>

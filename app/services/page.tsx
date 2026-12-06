@@ -1,5 +1,9 @@
 import React from 'react';
-import FadeIn from '../components/FadeIn';
+import PageHero from '../components/PageHero';
+import ClosingBand from '../components/ClosingBand';
+import Reveal from '../components/Reveal';
+import Parallax from '../components/Parallax';
+import PhotoSlot from '../components/PhotoSlot';
 import { IconBadge } from '../components/LineIcon';
 
 export const metadata = {
@@ -11,6 +15,11 @@ export const metadata = {
 const serviceIcon: Record<string, string> = {
   cfo: 'cfo', financial: 'financial', taxation: 'taxation', secretarial: 'secretarial',
   payroll: 'payroll', estamp: 'estamp', einvoice: 'training',
+};
+
+const servicePhoto: Record<string, string> = {
+  cfo: 'svc-cfo', financial: 'svc-financial', taxation: 'svc-taxation', secretarial: 'svc-secretarial',
+  payroll: 'svc-payroll', estamp: 'svc-estamp', einvoice: 'svc-training',
 };
 
 const serviceDetails = [
@@ -111,58 +120,50 @@ const serviceDetails = [
 export default function Services() {
   return (
     <div className="bg-white">
-      {/* Hero Section */}
-      <section style={{ backgroundColor: '#E8F5F3' }} className="pt-12 sm:pt-16 pb-12 sm:pb-16 px-4 sm:px-6 text-center">
-        <div className="max-w-5xl mx-auto">
-          <p className="text-lg font-bold tracking-widest uppercase mb-4" style={{ color: '#348981' }}>OUR SERVICES</p>
-          <h1 className="text-4xl sm:text-5xl font-bold mb-6 leading-tight" style={{ color: '#2C3E50' }}>
-            Everything Your Business Needs, Under One Roof
-          </h1>
-          <p className="text-base sm:text-lg leading-relaxed" style={{ color: '#5A6C7D' }}>
-            We provide tailored accounting, tax, payroll, and CFO advisory services designed around your business so you can operate with confidence, stay compliant, and focus on growth.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        label="Our services"
+        title="Everything Your Business Needs, Under One Roof"
+        text="We provide tailored accounting, tax, payroll, and CFO advisory services designed around your business so you can operate with confidence, stay compliant, and focus on growth."
+        slot="page-services"
+        alt="August Advisory accountants reviewing a client's monthly accounts"
+      />
 
-      {/* Services Detail */}
-      <section className="py-16 px-6 bg-white">
-        <div className="max-w-6xl mx-auto">
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {serviceDetails.map((service, i) => (
-              <FadeIn key={service.id} delay={(i % 6) + 1 as 1|2|3|4|5|6}>
-              <div
-                id={service.id}
-                className="rounded-xl p-8 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 h-full flex flex-col"
-                style={{ backgroundColor: '#F0FFFE', borderTop: '4px solid #348981' }}
-              >
+      {/* One block per service, photo and words swap sides, background alternates (round 4) */}
+      {serviceDetails.map((service, i) => {
+        const flip = i % 2 === 1;
+        return (
+          <section key={service.id} id={service.id} className="px-4 sm:px-6 py-14 sm:py-20 scroll-mt-20 overflow-hidden"
+            style={{ backgroundColor: flip ? '#F4F8F8' : '#FFFFFF' }}>
+            <div className="max-w-6xl mx-auto grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+              <Reveal from="wipe" className={`lg:col-span-5 ${flip ? 'lg:order-2' : ''}`}>
+                <Parallax className="rounded-3xl shadow-lg h-[240px] sm:h-[320px]">
+                  <PhotoSlot slot={servicePhoto[service.id]} alt={service.title} className="w-full h-full" position="center 30%" />
+                </Parallax>
+              </Reveal>
+              <Reveal from={flip ? 'left' : 'right'} className={`lg:col-span-7 ${flip ? 'lg:order-1' : ''}`}>
                 <div className="mb-4"><IconBadge name={serviceIcon[service.id]} /></div>
-                <h2 className="text-xl font-bold mb-3" style={{ color: '#348981' }}>{service.title}</h2>
-                <p className="text-sm text-gray-700 mb-5 flex-grow">{service.description}</p>
-                <ul className="space-y-2 border-t pt-5" style={{ borderColor: '#E0F2F1' }}>
+                <h2 className="text-2xl sm:text-3xl font-bold mb-4" style={{ color: '#2C3E50' }}>{service.title}</h2>
+                <p className="text-base sm:text-lg leading-relaxed mb-6" style={{ color: '#5A6C7D' }}>{service.description}</p>
+                <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-3">
                   {service.details.map((detail) => (
                     <li key={detail} className="flex items-start">
                       <span className="font-bold mr-2" style={{ color: '#348981' }}>✓</span>
-                      <span className="text-gray-600 text-sm">{detail}</span>
+                      <span className="text-gray-700 text-sm sm:text-base">{detail}</span>
                     </li>
                   ))}
                 </ul>
-              </div>
-              </FadeIn>
-            ))}
-          </div>
+              </Reveal>
+            </div>
+          </section>
+        );
+      })}
 
-          {/* Contact CTA */}
-          <div className="mt-16 p-8 rounded-lg text-center" style={{ backgroundColor: '#E8F5F3' }}>
-            <h3 className="text-2xl font-bold mb-3" style={{ color: '#2C3E50' }}>Not Sure Where to Start?</h3>
-            <p className="text-gray-600 mb-6 max-w-xl mx-auto">
-              Every business is different. Reach out to us and we'll recommend the right combination of services based on your stage, industry, and goals. No obligation.
-            </p>
-            <a href="/contact" className="text-white px-8 py-3 rounded-full font-bold hover:opacity-90 transition inline-block" style={{ backgroundColor: '#348981' }}>
-              Book a Consultation
-            </a>
-          </div>
-        </div>
-      </section>
+      <ClosingBand
+        title="Not Sure Where to Start?"
+        text="Every business is different. Reach out to us and we'll recommend the right combination of services based on your stage, industry, and goals. No obligation."
+        slot="closing"
+        position="right center"
+      />
     </div>
   );
 }

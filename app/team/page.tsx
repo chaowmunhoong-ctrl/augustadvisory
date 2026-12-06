@@ -1,3 +1,6 @@
+import PageHero from '../components/PageHero';
+import ClosingBand from '../components/ClosingBand';
+import Reveal from '../components/Reveal';
 export const metadata = {
   title: 'Team - August Advisory',
   description: 'Meet the expert team at August Advisory.',
@@ -12,35 +15,31 @@ const founder = {
 export default function Team() {
   return (
     <div className="bg-white">
-      {/* Hero Section */}
-      <section style={{ backgroundColor: '#E8F5F3' }} className="pt-12 sm:pt-16 pb-12 sm:pb-16 px-4 sm:px-6 text-center">
-        <div className="max-w-5xl mx-auto">
-          <p className="text-lg font-bold tracking-widest uppercase mb-4" style={{ color: '#348981' }}>OUR TEAM</p>
-          <h1 className="text-4xl sm:text-5xl font-bold mb-6 leading-tight" style={{ color: '#2C3E50' }}>
-            The People Behind Your Financial Success
-          </h1>
-          <p className="text-base sm:text-lg leading-relaxed" style={{ color: '#5A6C7D' }}>
-            Our team brings together experienced accountants, tax professionals, and financial advisors who are genuinely invested in your business outcomes, not just your compliance deadlines.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        label="Our team"
+        title="The People Behind Your Financial Success"
+        text="Our team brings together experienced accountants, tax professionals, and financial advisors who are genuinely invested in your business outcomes, not just your compliance deadlines."
+        slot="closing"
+        alt="The August Advisory team in a meeting"
+        position="right center"
+      />
 
       {/* Founder Profile */}
       <section className="py-16 px-6 bg-white">
         <div className="max-w-4xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             {/* Image */}
-            <div className="flex justify-center">
+            <Reveal from="left" className="flex justify-center">
               <img
                 src={`/images/${founder.name.split(' ')[0]}.png`}
                 alt={founder.name}
                 className="w-full"
               />
-            </div>
+            </Reveal>
 
             {/* Profile Info */}
-            <div>
-              <p className="text-lg font-bold tracking-widest uppercase mb-4" style={{ color: '#348981' }}>
+            <Reveal from="right">
+              <p className="text-sm font-bold tracking-widest uppercase mb-4" style={{ color: '#348981' }}>
                 Meet Our Founder
               </p>
               <h2 className="text-2xl sm:text-3xl font-bold mb-3" style={{ color: '#2C3E50' }}>
@@ -55,10 +54,17 @@ export default function Team() {
               <a href="/contact" className="text-white px-8 py-3 rounded-full font-bold hover:opacity-90 transition inline-block" style={{ backgroundColor: '#348981' }}>
                 Connect with Hazel
               </a>
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>
+
+      <ClosingBand
+        title="Let's Talk About Your Business"
+        text="Tell us where your business is today and what you want to fix or grow. We'll suggest the right next step."
+        slot="page-about"
+        button="Contact Us"
+      />
     </div>
   );
 }
