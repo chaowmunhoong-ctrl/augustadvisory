@@ -174,7 +174,7 @@ export default function Home() {
       {/* 95 deadlines: one short band in its own soft teal colour (Jeffrey 6 Dec: keep it short, numbers that run) */}
       <section className="py-16 sm:py-20 md:py-24 px-4 sm:px-6" style={{ backgroundColor: '#E6F2F0' }}>
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          <Reveal from="wipe" className="lg:col-span-5 rounded-3xl shadow-lg">
+          <Reveal from="wipe" className="lg:col-span-5">
             <Parallax className="rounded-3xl h-[240px] sm:h-[320px]">
               <PhotoSlot slot="deadlines" alt="A desk calendar with dates circled, a calculator and a coffee" className="w-full h-full" />
             </Parallax>
@@ -208,7 +208,7 @@ export default function Home() {
       {/* Why Choose Us: white, photo slides in from the left */}
       <section className="py-16 sm:py-20 md:py-24 px-4 sm:px-6 bg-white">
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-          <Reveal from="wipe" className="lg:col-span-5 rounded-3xl shadow-lg">
+          <Reveal from="wipe" className="lg:col-span-5">
             <Parallax className="rounded-3xl h-[320px] sm:h-[420px] lg:h-[520px]">
               <PhotoSlot slot="why" alt="An adviser going through the accounts with a business owner in her office" className="w-full h-full" />
             </Parallax>

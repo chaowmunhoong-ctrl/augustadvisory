@@ -8,20 +8,25 @@ import { useEffect, useRef } from 'react';
 export default function Reveal({ children, from = 'up', delay = 0, className = '' }: {
   children: React.ReactNode; from?: 'left' | 'right' | 'up' | 'wipe'; delay?: number; className?: string;
 }) {
+  // The outer frame is watched (always visible); the inner part moves or is wiped. A fully clipped
+  // element is never seen by the browser, so watching it directly left wiped photos hidden (6 Dec bug).
   const ref = useRef<HTMLDivElement>(null);
+  const inner = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    el.classList.add('rv-ready');
+    const el = ref.current, inn = inner.current;
+    if (!el || !inn) return;
+    inn.classList.add('rv-ready');
     const io = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) { el.classList.add('rv-in'); io.disconnect(); }
+      if (e.isIntersecting) { inn.classList.add('rv-in'); io.disconnect(); }
     }, { threshold: 0.15 });
     io.observe(el);
     return () => io.disconnect();
   }, []);
   return (
-    <div ref={ref} className={`rv rv-${from} ${className}`} style={delay ? { transitionDelay: `${delay}ms` } : undefined}>
-      {children}
+    <div ref={ref} className={className}>
+      <div ref={inner} className={`rv rv-${from} h-full`} style={delay ? { transitionDelay: `${delay}ms` } : undefined}>
+        {children}
+      </div>
     </div>
   );
 }
