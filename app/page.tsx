@@ -147,7 +147,7 @@ export default function Home() {
                   className="group h-full flex flex-col rounded-2xl border bg-white overflow-hidden transition-colors duration-200 hover:border-[#348981] hover:shadow-md"
                   style={{ borderColor: '#E3EAED' }}>
                   <div className="overflow-hidden">
-                    <PhotoSlot slot={servicePhoto[service.title]} alt="" className="w-full h-40 transition-transform duration-500 group-hover:scale-105" />
+                    <PhotoSlot slot={servicePhoto[service.title]} alt="" position="center 30%" className="w-full h-40 transition-transform duration-500 group-hover:scale-105" />
                   </div>
                   <div className="flex flex-col flex-1 p-6 pt-0">
                     <div className="-mt-6 relative w-fit rounded-xl ring-4 ring-white"><IconBadge name={serviceIcon[service.title]} /></div>

@@ -53,7 +53,7 @@ export default function NewsletterSection({ photo = false }: { photo?: boolean }
         {photo ? (
           <Reveal from="right" className="relative">
             <PhotoSlot slot="newsletter" alt="A business owner reading an update on her phone over coffee" className="w-full h-[280px] sm:h-[360px] lg:h-[560px] rounded-3xl" />
-            <div className="relative -mt-16 mx-3 sm:mx-6 lg:mx-0 lg:mt-0 lg:absolute lg:-left-12 lg:bottom-8 lg:w-[360px] bg-white rounded-2xl p-6 sm:p-7 shadow-2xl">
+            <div className="relative -mt-16 mx-3 sm:mx-6 lg:mx-0 lg:mt-0 lg:absolute lg:-left-28 lg:bottom-8 lg:w-[320px] bg-white rounded-2xl p-6 sm:p-7 shadow-2xl">
               <p className="text-xl font-bold mb-1" style={{ color: '#2C3E50' }}>Subscribe</p>
               <p className="text-sm mb-5" style={{ color: '#5A6C7D' }}>Get the newsletter in your inbox. Unsubscribe any time.</p>
               <NewsletterSignup />
