@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 
-// Sign-up for the August weekly tax & business update.
+// Sign-up for August Learning Tips (one educational email every Monday).
 // Sends to the "August Weekly Update" Apps Script web app (august-apps/weekly-email, doPost), which adds the
 // person to the Subscribers sheet. The field names below must match that script.
 // Set NEXT_PUBLIC_NEWSLETTER_URL to the web app's public /exec address once it is deployed for "Anyone".
@@ -66,7 +66,7 @@ export default function NewsletterSignup() {
     return (
       <div className="text-center py-10">
         <p className="text-2xl font-extrabold" style={{ color: '#348981' }}>You are already subscribed.</p>
-        <p className="mt-2" style={{ color: '#5A6C7D' }}>This email address is already on our newsletter list. Thank you for your continued interest in August Advisory.</p>
+        <p className="mt-2" style={{ color: '#5A6C7D' }}>This email address is already on the August Learning Tips list. Thank you for learning with August Advisory.</p>
       </div>
     );
   }
@@ -75,7 +75,7 @@ export default function NewsletterSignup() {
     return (
       <div className="text-center py-10">
         <p className="text-2xl font-extrabold" style={{ color: '#348981' }}>Almost done! Check your inbox.</p>
-        <p className="mt-2" style={{ color: '#5A6C7D' }}>We sent you a confirmation email. Click the button in it to start your newsletter.</p>
+        <p className="mt-2" style={{ color: '#5A6C7D' }}>We sent you a confirmation email. Click the button in it to start receiving August Learning Tips.</p>
       </div>
     );
   }
@@ -105,7 +105,7 @@ export default function NewsletterSignup() {
           {SIGNUP_URL ? 'Something went wrong. Please try again, or WhatsApp us at 010-246 2151.' : 'Sign-up is not connected yet (preview only).'}
         </p>
       )}
-      <p className="text-xs text-center" style={{ color: '#7A8A96' }}>We use your email only to send you the newsletter.</p>
+      <p className="text-xs text-center" style={{ color: '#7A8A96' }}>We use your email only to send you August Learning Tips.</p>
     </form>
   );
 }

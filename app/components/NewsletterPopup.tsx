@@ -7,16 +7,16 @@ import { useSearchParams } from 'next/navigation';
 // The /nl page sends them here as /?nl=<status>.
 const MESSAGES: Record<string, { title: string; text: string }> = {
   welcome: {
-    title: 'Welcome to the August Advisory newsletter',
-    text: 'Your subscription is confirmed. We will keep you informed of important LHDN, Customs and SSM updates that may affect your business.',
+    title: 'Welcome to August Learning Tips',
+    text: 'Your subscription is confirmed. Every Monday you will receive up to 3 practical, easy to read tips on accounting, tax, SST, company matters and running a business.',
   },
   unsubscribed: {
     title: 'You have been unsubscribed',
-    text: 'You will not receive the August Advisory newsletter any more. You can sign up again at any time.',
+    text: 'You will not receive August Learning Tips any more. You can sign up again at any time.',
   },
   'was-unsubscribed': {
     title: 'You unsubscribed earlier',
-    text: 'To receive the newsletter again, please sign up below.',
+    text: 'To receive August Learning Tips again, please sign up below.',
   },
   invalid: {
     title: 'This link is no longer valid',
