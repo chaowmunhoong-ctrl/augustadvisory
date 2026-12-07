@@ -1,7 +1,7 @@
 import NewsletterSignup from './NewsletterSignup';
 import LineIcon from './LineIcon';
 
-// August Learning Tips sign-up: one calm, educational email every Monday (Jeffrey, 2026-12-07; was the LHDN/Customs/SSM update newsletter).
+// August Academy sign-up: calm, educational lessons by email (Jeffrey, 2026-12-07; was the LHDN/Customs/SSM update newsletter).
 // Deep navy band so it stands apart from the light sections around it; compact form card on the right.
 export default function NewsletterSection() {
   return (
@@ -11,13 +11,13 @@ export default function NewsletterSection() {
         {/* Left: what it is */}
         <div>
           <p className="inline-flex items-center gap-2 text-sm font-bold tracking-[0.18em] uppercase mb-4" style={{ color: '#8FD3CB' }}>
-            <LineIcon name="mail" size={18} /> Every Monday
+            <LineIcon name="mail" size={18} /> Learn with us
           </p>
           <h2 className="text-4xl sm:text-5xl font-bold leading-tight text-white mb-4">
-            <span style={{ color: '#8FD3CB' }}>August Learning Tips</span>
+            <span style={{ color: '#8FD3CB' }}>August Academy</span>
           </h2>
           <p className="text-base sm:text-lg leading-relaxed mb-8" style={{ color: '#C9D6DF' }}>
-            One email every Monday with up to 3 practical tips on accounting, tax, SST, company matters and running a business. Plain English, calm and easy to read.
+            Simple lessons on accounting, tax, SST, company matters and running a business. Plain English, calm and easy to read.
           </p>
 
           {/* Educational tips only (Jeffrey, 2026-12-07) */}
@@ -49,8 +49,8 @@ export default function NewsletterSection() {
 
         {/* Right: form (on the home page over a photo) */}
         <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-2xl">
-          <p className="text-xl font-bold mb-1" style={{ color: '#2C3E50' }}>Get the tips</p>
-          <p className="text-sm mb-6" style={{ color: '#5A6C7D' }}>Up to 3 tips in your inbox every Monday. Unsubscribe any time.</p>
+          <p className="text-xl font-bold mb-1" style={{ color: '#2C3E50' }}>Subscribe to August Academy</p>
+          <p className="text-sm mb-6" style={{ color: '#5A6C7D' }}>Free to join. Unsubscribe any time.</p>
           <NewsletterSignup />
         </div>
       </div>

@@ -7,16 +7,16 @@ import { useSearchParams } from 'next/navigation';
 // The /nl page sends them here as /?nl=<status>.
 const MESSAGES: Record<string, { title: string; text: string }> = {
   welcome: {
-    title: 'Welcome to August Learning Tips',
-    text: 'Your subscription is confirmed. Every Monday you will receive up to 3 practical, easy to read tips on accounting, tax, SST, company matters and running a business.',
+    title: 'Welcome to August Academy',
+    text: 'Your subscription is confirmed. You will receive simple, easy to read lessons on accounting, tax, SST, company matters and running a business.',
   },
   unsubscribed: {
     title: 'You have been unsubscribed',
-    text: 'You will not receive August Learning Tips any more. You can sign up again at any time.',
+    text: 'You will not receive August Academy emails any more. You can sign up again at any time.',
   },
   'was-unsubscribed': {
     title: 'You unsubscribed earlier',
-    text: 'To receive August Learning Tips again, please sign up below.',
+    text: 'To receive August Academy emails again, please sign up below.',
   },
   invalid: {
     title: 'This link is no longer valid',
