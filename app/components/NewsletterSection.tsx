@@ -11,7 +11,7 @@ export default function NewsletterSection() {
         {/* Left: what it is */}
         <div>
           <p className="inline-flex items-center gap-2 text-sm font-bold tracking-[0.18em] uppercase mb-4" style={{ color: '#8FD3CB' }}>
-            <LineIcon name="mail" size={18} /> Learn with us
+            <LineIcon name="mail" size={18} /> Small lessons, big difference
           </p>
           <h2 className="text-4xl sm:text-5xl font-bold leading-tight text-white mb-4">
             <span style={{ color: '#8FD3CB' }}>August Academy</span>
